@@ -1,0 +1,585 @@
+/*
+ * SponsorMap Custom Styles
+ * Main stylesheet for SponsorMap application
+ * Uses Bootstrap 5 as base framework
+ */
+
+/* ========================================
+   Global Styles
+   ======================================== */
+
+:root {
+    --primary-color: #0d6efd;
+    --primary-dark: #0b5ed7;
+    --primary-light: #198754;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #0dcaf0;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --white-color: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    
+    --map-height: 600px;
+    --card-border-radius: 0.5rem;
+    --transition-speed: 0.2s;
+}
+
+/* Body and base styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    line-height: 1.6;
+}
+
+/* Main container */
+.main-container {
+    min-height: calc(100vh - 180px);
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Page header */
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-weight: 700;
+    color: #212529;
+}
+
+.page-header .breadcrumb {
+    background-color: transparent;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.page-header .breadcrumb-item {
+    color: #6c757d;
+}
+
+.page-header .breadcrumb-item.active {
+    color: #212529;
+    font-weight: 500;
+}
+
+/* ========================================
+   Cards
+   ======================================== */
+
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem var(--shadow-color);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.25rem 0.5rem var(--shadow-color);
+}
+
+.card-header {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-bottom: none;
+    padding: 1rem 1.25rem;
+}
+
+.card-header .card-title {
+    margin-bottom: 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+/* Dashboard stat cards */
+.stat-card {
+    border-left: 4px solid;
+    border-radius: var(--card-border-radius);
+}
+
+.stat-card-blue { border-color: var(--primary-color); }
+.stat-card-green { border-color: var(--success-color); }
+.stat-card-yellow { border-color: var(--warning-color); }
+.stat-card-red { border-color: var(--danger-color); }
+.stat-card-purple { border-color: #6f42c1; }
+.stat-card-orange { border-color: var(--warning-color); }
+
+.stat-card .card-body {
+    padding: 1.5rem;
+}
+
+.stat-card .stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.stat-card-blue .stat-icon { background-color: rgba(13, 110, 253, 0.1); color: var(--primary-color); }
+.stat-card-green .stat-icon { background-color: rgba(25, 135, 84, 0.1); color: var(--success-color); }
+.stat-card-yellow .stat-icon { background-color: rgba(255, 193, 7, 0.1); color: var(--warning-color); }
+.stat-card-red .stat-icon { background-color: rgba(220, 53, 69, 0.1); color: var(--danger-color); }
+.stat-card-purple .stat-icon { background-color: rgba(111, 66, 193, 0.1); color: #6f42c1; }
+.stat-card-orange .stat-icon { background-color: rgba(255, 159, 64, 0.1); color: #fd7e14; }
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.stat-card .stat-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+/* ========================================
+   Tables
+   ======================================== */
+
+.table {
+    margin-bottom: 1rem;
+    color: #212529;
+}
+
+.table th {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-color: var(--primary-dark);
+    font-weight: 500;
+    padding: 0.75rem;
+    vertical-align: middle;
+}
+
+.table td {
+    padding: 0.75rem;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.table-responsive {
+    border-radius: var(--card-border-radius);
+    overflow: hidden;
+}
+
+/* Status badges */
+.badge {
+    font-size: 0.8125rem;
+    padding: 0.35em 0.65em;
+    border-radius: 0.25rem;
+}
+
+.badge-status-belum { background-color: #6c757d; color: white; }
+.badge-status-sudah { background-color: #0dcaf0; color: white; }
+.badge-status-menunggu { background-color: #ffc107; color: #212529; }
+.badge-status-tertarik { background-color: #198754; color: white; }
+.badge-status-ditolak { background-color: #dc3545; color: white; }
+.badge-status-deal { background-color: #6f42c1; color: white; }
+
+/* Tier badges */
+.badge-tier-bronze { background-color: #cd7f32; color: white; }
+.badge-tier-silver { background-color: #c0c0c0; color: #212529; }
+.badge-tier-gold { background-color: #ffd700; color: #212529; }
+.badge-tier-platinum { background-color: #e5e4e2; color: #212529; }
+
+/* Action buttons */
+.btn-action {
+    padding: 0.25rem 0.5rem;
+    margin: 0 0.125rem;
+    font-size: 0.875rem;
+}
+
+.btn-view { background-color: #0dcaf0; color: white; }
+.btn-edit { background-color: #ffc107; color: #212529; }
+.btn-delete { background-color: #dc3545; color: white; }
+
+.btn-view:hover { background-color: #0b9da8; color: white; }
+.btn-edit:hover { background-color: #e0a800; color: #212529; }
+.btn-delete:hover { background-color: #b02a37; color: white; }
+
+/* ========================================
+   Forms
+   ======================================== */
+
+.form-control {
+    border-radius: var(--card-border-radius);
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.form-select {
+    border-radius: var(--card-border-radius);
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+/* Form validation */
+.is-invalid {
+    border-color: var(--danger-color);
+}
+
+.invalid-feedback {
+    display: none;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875em;
+    color: var(--danger-color);
+}
+
+.form-control.is-invalid ~ .invalid-feedback,
+.form-select.is-invalid ~ .invalid-feedback {
+    display: block;
+}
+
+/* ========================================
+   Map Styles
+   ======================================== */
+
+.map-container {
+    height: var(--map-height);
+    border-radius: var(--card-border-radius);
+    overflow: hidden;
+    position: relative;
+}
+
+.map-fullscreen {
+    height: calc(100vh - 180px);
+}
+
+.leaflet-container {
+    background-color: #f8f9fa;
+}
+
+.leaflet-popup {
+    border-radius: var(--card-border-radius);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: var(--card-border-radius);
+    padding: 0;
+}
+
+.leaflet-popup-content {
+    margin: 1rem;
+    font-size: 0.9rem;
+}
+
+.leaflet-popup-tip {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Custom map marker colors based on status */
+.marker-belum { background-color: #6c757d; border-color: white; }
+.marker-sudah { background-color: #0dcaf0; border-color: white; }
+.marker-menunggu { background-color: #ffc107; border-color: white; }
+.marker-tertarik { background-color: #198754; border-color: white; }
+.marker-ditolak { background-color: #dc3545; border-color: white; }
+.marker-deal { background-color: #6f42c1; border-color: white; }
+
+/* Map control positioning */
+.map-control-container {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    background: white;
+    padding: 10px;
+    border-radius: var(--card-border-radius);
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   Alerts and Notifications
+   ======================================== */
+
+.alert {
+    border: none;
+    border-radius: var(--card-border-radius);
+    box-shadow: 0 0.125rem 0.25rem var(--shadow-color);
+}
+
+.alert-success {
+    background-color: rgba(25, 135, 84, 0.1);
+    color: #155724;
+    border-left: 4px solid #198754;
+}
+
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+.alert-warning {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: #856404;
+    border-left: 4px solid #ffc107;
+}
+
+.alert-info {
+    background-color: rgba(13, 202, 240, 0.1);
+    color: #055160;
+    border-left: 4px solid #0dcaf0;
+}
+
+/* ========================================
+   Modal
+   ======================================== */
+
+.modal-content {
+    border-radius: var(--card-border-radius);
+    border: none;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-bottom: none;
+    padding: 1rem 1.5rem;
+    border-top-left-radius: var(--card-border-radius);
+    border-top-right-radius: var(--card-border-radius);
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 1rem 1.5rem;
+    border-bottom-left-radius: var(--card-border-radius);
+    border-bottom-right-radius: var(--card-border-radius);
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.btn {
+    border-radius: var(--card-border-radius);
+    font-weight: 500;
+    transition: all var(--transition-speed) ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+/* ========================================
+   Dashboard Specific Styles
+   ======================================== */
+
+.followup-table {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.followup-table table {
+    margin-bottom: 0;
+}
+
+.dashboard-section {
+    margin-bottom: 2rem;
+}
+
+.dashboard-section h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #212529;
+}
+
+/* ========================================
+   Filter and Search
+   ======================================== */
+
+.filter-panel {
+    background-color: var(--white-color);
+    border-radius: var(--card-border-radius);
+    padding: 1.25rem;
+    box-shadow: 0 0.125rem 0.25rem var(--shadow-color);
+    margin-bottom: 1.5rem;
+}
+
+.filter-panel h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.filter-row {
+    margin-bottom: 1rem;
+}
+
+.filter-row:last-child {
+    margin-bottom: 0;
+}
+
+.reset-btn {
+    margin-top: 0.5rem;
+}
+
+/* ========================================
+   Loading States
+   ======================================== */
+
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 0.6s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.text-nowrap {
+    white-space: nowrap;
+}
+
+.max-width-200 {
+    max-width: 200px;
+}
+
+.max-width-300 {
+    max-width: 300px;
+}
+
+.truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+
+@media (max-width: 768px) {
+    .main-container {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+    
+    .map-container {
+        height: 400px;
+    }
+    
+    .stat-card .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    .stat-card .card-body {
+        padding: 1rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+    
+    .btn-action {
+        padding: 0.125rem 0.25rem;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .map-container {
+        height: 300px;
+    }
+    
+    .navbar-nav {
+        margin-top: 0.5rem;
+    }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+    .navbar,
+    .footer,
+    .btn,
+    .no-print {
+        display: none !important;
+    }
+    
+    .card {
+        box-shadow: none;
+        border: 1px solid #dee2e6;
+    }
+    
+    .table {
+        page-break-inside: auto;
+    }
+    
+    .table tr {
+        page-break-inside: avoid;
+    }
+}
